@@ -1,0 +1,35 @@
+:root {
+    --bs-primary: #7FA644;
+    --bs-secondary: #737373;
+    --bs-success: #A6BF6F;
+    --bs-info: #8C8C8C;
+}
+
+.bg-primary {
+    background-color: var(--bs-primary) !important;
+}
+
+.btn-primary {
+    background-color: var(--bs-primary) !important;
+    border-color: var(--bs-primary) !important;
+}
+
+.card-header {
+    background-color: var(--bs-secondary) !important;
+    color: white !important;
+}
+
+a.btn-primary:hover {
+    background-color: #6f8941 !important;
+    /* Un tono más oscuro para el hover */
+    border-color: #6f8941 !important;
+}
+
+body {
+    background-color: var(--bs-primary) !important;
+    color: var(--bs-secondary);
+
+    font-family: 'Gadugi', sans-serif;
+
+
+}

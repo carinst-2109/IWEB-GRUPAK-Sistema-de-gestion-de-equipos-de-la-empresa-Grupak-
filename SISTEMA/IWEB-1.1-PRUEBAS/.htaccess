@@ -1,0 +1,44 @@
+RewriteEngine On
+RewriteBase /IWEB-1.1-PRUEBAS/
+
+# Excluir recursos estáticos
+RewriteCond %{REQUEST_URI} !\.(css|js|jpg|jpeg|png|gif|ico|woff|woff2|ttf|svg)$ [NC]
+
+# Rutas para Pagina de inicio
+RewriteRule ^inicio$ 1.PaginaInicio.php [L]
+
+# Rutas para Equipos
+RewriteRule ^equipos/nuevo$ 2.1.Equipos_Agregar_Nuevo.php [L]
+RewriteRule ^equipos/visualizar$ 2.1.Equipos.php [L]
+
+# Rutas para Transferencias
+RewriteRule ^transferencias/visualizar$ 3.1.Transferencias.php [L]
+RewriteRule ^transferencias/realizar$ 3.1.Transferencia.php [L]
+
+# Rutas para Usuarios
+RewriteRule ^usuarios/comunes$ 1.1.UsuariosComunes.php [L]
+RewriteRule ^usuarios/sistema$ 1.2.UsuariosSistema.php [L]
+
+# Rutas para Datos Maestros
+RewriteRule ^datos-maestros$ 4.1.DatosMaestros.php [L]
+
+# Rutas para Bitácoras
+RewriteRule ^bitacoras$ 5.Bitacoras.php [L]
+RewriteRule ^inventario$ 6.Inventario.php [L]
+
+
+# Reescribir enlaces para Equipos
+
+RewriteRule ^equipos/editar/([a-zA-Z0-9_-]+)$ 2.1.Equipos_Editar.php?servicetag=$1 [L]
+RewriteRule ^equipos/eliminar/([a-zA-Z0-9_-]+)$ 2.1.Equipos_Eliminar.php?servicetag=$1 [L]
+RewriteRule ^equipos/restaurar/([a-zA-Z0-9_-]+)$ 2.1.Equipos_Restaurar.php?servicetag=$1 [L]
+RewriteRule ^equipos/historial/([a-zA-Z0-9_-]+)$ 2.1.Equipos_Historial.php?servicetag=$1 [L]
+RewriteRule ^equipos/visualizar-datos/([a-zA-Z0-9_-]+)$ 2.1.Equipos_Visualizar.php?servicetag=$1 [L]
+RewriteRule ^responsiva/([a-zA-Z0-9_-]+)$ Responsiva.php?servicetag=$1 [L]
+
+
+
+# Reescribir enlaces para Responsivas
+RewriteRule ^equipos/responsiva/upload/([a-zA-Z0-9_-]+)$ 2.1.Equipos_Responsivas_Upload.php?servicetag=$1 [L]
+RewriteRule ^equipos/responsiva/view/([a-zA-Z0-9_-]+)$ 2.1.Equipos_Responsivas_View.php?servicetag=$1 [L]
+

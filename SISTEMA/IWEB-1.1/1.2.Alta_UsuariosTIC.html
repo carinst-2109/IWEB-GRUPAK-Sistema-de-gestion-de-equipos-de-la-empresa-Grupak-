@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>Dashboard - SB Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/colores.css" rel="stylesheet" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+
+    <style>
+        /* Estilos para las tablas */
+        .table-container {
+            max-height: 247px;
+            /* Altura máxima del contenedor */
+            overflow-y: auto;
+            /* Habilitar barra de desplazamiento vertical */
+        }
+
+        table {
+            max-width: 100%;
+            /* Tamaño máximo para la tabla */
+            width: 100%;
+            /* Ancho de la tabla */
+            border-collapse: collapse;
+            border: 1px solid #ccc;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+
+
+</head>
+
+<body class="sb-nav-fixed">
+    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+        <!-- Navbar Brand-->
+        <a class="navbar-brand ps-3" href="index.html">Usuarios TIC</a>
+        <!-- Sidebar Toggle-->
+        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i
+                class="fas fa-bars"></i></button>
+        <!-- Navbar Search-->
+        <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+            <div class="input-group">
+                <input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..."
+                    aria-describedby="btnNavbarSearch" />
+                <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i
+                        class="fas fa-search"></i></button>
+            </div>
+        </form>
+
+
+        <img src="img/Logo Grupak blanco.png" alt="Logo de la empresa" width="135" height="50">
+        <!-- Navbar-->
+        <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown"
+                    aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#!">Configuración</a></li>
+                    <li><a class="dropdown-item" href="#!">Registro de Actividad</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li><a class="dropdown-item" href="cerrar_sesion.php">Cerrar Sesión</a></li>
+                </ul>
+            </li>
+        </ul>
+
+
+
+    </nav>
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+                        <div class="sb-sidenav-menu-heading">Usuarios</div>
+                        <a class="nav-link" href="index.html">
+                            <div class="sb-nav-link-icon"><i class="fa-solid fa-user"></i></div> Dar de alta usuario
+                        </a>
+                        <a class="nav-link" href="1.1.Usuarios_CRUD.php">
+                            <div class="sb-nav-link-icon"><i class="fa-solid fa-users"></i></div> Visualizar usuarios
+                        </a>
+
+
+                        <div class="sb-sidenav-menu-heading">Equipos</div>
+                        <a class="nav-link" href="index.html">
+                            <div class="sb-nav-link-icon"><i class="fa-solid fa-computer"></i></div> Dar de alta equipo
+                        </a>
+                        <a class="nav-link" href="index.html">
+                            <div class="sb-nav-link-icon"><i class="fa-solid fa-laptop"></i></i></div> Visualizar
+                            equipos
+                        </a>
+
+
+                        <div class="sb-sidenav-menu-heading">Transferencias</div>
+                        <a class="nav-link" href="index.html">
+                            <div class="sb-nav-link-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+                            Visualizar transferencias
+                        </a>
+
+                        <div class="sb-sidenav-menu-heading">Datos maestros</div>
+                        <a class="nav-link" href="index.html">
+                            <div class="sb-nav-link-icon"><i class="fa-solid fa-database"></i></div> Editar datos
+                            maestros
+                        </a>
+
+
+
+
+                    </div>
+                </div>
+
+            </nav>
+        </div>
+        <div id="layoutSidenav_content">
+
+
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-5">
+                        <div class="card border-primary">
+                            <div class="card-header bg-primary text-white text-center">
+                                <h4 class="card-title text-uppercase">Alta de usuarios TIC</h4>
+                            </div>
+                            <div class="card-body">
+                                <form action="1.2.Alta_UsuariosTIC.html" method="post" class="needs-validation" novalidate
+                                    onsubmit="return validarform()">
+                                    <div class="mb-2">
+                                        <script>
+                                            var meses = new Array("Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre");
+                                            var diasSemana = new Array("Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado");
+                                            var f = new Date();
+                                            document.write(diasSemana[f.getDay()] + ", " + f.getDate() + " de " + meses[f.getMonth()] + " de " + f.getFullYear());
+                                        </script>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-6 col-md-12 col-xs-12">
+                                            <div class="form-group mb-2">
+                                                <div class="input-group">
+                                                    <span class="input-group-text">Nomina:</span>
+                                                    <input type="text" aria-label="First name" id="nomina" name="nomina"
+                                                        class="form-control" required>
+                                                    <div class="invalid-feedback">
+                                                        Ingresar nomina.
+                                                    </div>
+                                                </div>
+                                                <!-- <label for="firstname">Nombre</label>  
+                                                    <input type="text" id="firstname" placeholder="Nombre" class="form-control" aria-describedby="inputGroupPrepend" required />  
+                                                      -->
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-12 col-xs-12">
+                                            <div class="form-group mb-2">
+                                                <div class="input-group">
+                                                    <span class="input-group-text">Correo Electronico:</span>
+                                                    <input type="email" aria-label="First name" id="correo"
+                                                        name="correo" class="form-control" required>
+                                                    <div class="invalid-feedback">
+                                                        Ingresar correo electronico.
+                                                    </div>
+                                                </div>
+                                                <!-- <label for="firstname">Nombre</label>  
+                                                    <input type="text" id="firstname" placeholder="Nombre" class="form-control" aria-describedby="inputGroupPrepend" required />  
+                                                      -->
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-12 col-xs-12">
+                                            <div class="form-group mb-2">
+                                                <div class="input-group">
+                                                    <span class="input-group-text">Contraseña:</span>
+                                                    <input type="password" aria-label="First name" id="contraseña"
+                                                        name="contraseña" class="form-control" required>
+                                                    <div class="invalid-feedback">
+                                                        Ingresar contraseña.
+                                                    </div>
+                                                </div>
+                                                <!-- <label for="firstname">Nombre</label>  
+                                                    <input type="text" id="firstname" placeholder="Nombre" class="form-control" aria-describedby="inputGroupPrepend" required />  
+                                                      -->
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-12 col-xs-12">
+                                            <div class="form-group mb-2">
+                                                <div class="input-group">
+                                                    <span class="input-group-text">Nombre:</span>
+                                                    <input type="text" aria-label="First name" id="nombre" name="nombre"
+                                                        class="form-control" required>
+                                                    <div class="invalid-feedback">
+                                                        Ingresar nombre.
+                                                    </div>
+                                                </div>
+                                                <!-- <label for="firstname">Nombre</label>  
+                                                    <input type="text" id="firstname" placeholder="Nombre" class="form-control" aria-describedby="inputGroupPrepend" required />  
+                                                      -->
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-12 col-xs-12">
+                                            <div class="form-group mb-2">
+                                                <div class="input-group">
+                                                    <span class="input-group-text">Puesto:</span>
+                                                    <input type="text" aria-label="First name" id="puesto" name="puesto"
+                                                        class="form-control" required>
+                                                    <div class="invalid-feedback">
+                                                        Ingresa el puesto.
+                                                    </div>
+                                                </div>
+                                                <!-- <label for="lastname">Apellido</label>  
+                                                    <input type="text" id="lastname" placeholder=Apellido" class="form-control" aria-describedby="inputGroupPrepend" required />  
+                                                     -->
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-12 col-xs-12">
+                                            <div class="form-group mb-2">
+                                                <div class="input-group">
+                                                    <span class="input-group-text">Direccion:</span>
+                                                    <input type="text" aria-label="First name" id="direccion"
+                                                        name="direccion" class="form-control" required>
+                                                    <div class="invalid-feedback">
+                                                        Ingresa la direccion.
+                                                    </div>
+                                                </div>
+                                                <!-- <label for="lastname">Apellido</label>  
+                                                    <input type="text" id="lastname" placeholder=Apellido" class="form-control" aria-describedby="inputGroupPrepend" required />  
+                                                     -->
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-12 col-xs-12">
+                                            <div class="form-group mb-2">
+                                                <div class="input-group">
+                                                    <span class="input-group-text">Area:</span>
+                                                    <input type="text" aria-label="First name" id="area" name="area"
+                                                        class="form-control" required>
+                                                    <div class="invalid-feedback">
+                                                        Ingresa el area.
+                                                    </div>
+                                                </div>
+                                                <!-- <label for="lastname">Apellido</label>  
+                                                    <input type="text" id="lastname" placeholder=Apellido" class="form-control" aria-describedby="inputGroupPrepend" required />  
+                                                     -->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-12 col-xs-12">  
+                                        <div class="form-group">  
+                                            <div class="input-group mb-2">
+                                                <label class="input-group-text" for="inputGroupSelect01">Planta:</label>
+                                                <select class="form-select" id="" name="planta" required>
+                                                  <option selected disabled value="">seleccionar la planta</option>
+                                                  <option value="CDMX">CDMX</option>
+                                                  <option value="CUERNAVACA">CUERNAVACA</option>  
+                                                  <option value="HIDALGO">HIDALGO</option>
+                                                  <option value="PUEBLA">PUEBLA</option>
+                                                  <option value="TOLUCA">TOLUCA</option>                                                  
+                                                </select>
+                                                <div class="invalid-feedback">
+                                                    Selecciona la planta.
+                                                  </div>
+                                            </div>
+                                        </div>  
+                                    </div> 
+
+                                    <div class="row mb-3">
+                                        <div class="col-sm-12 col-md-12 col-xs-12">
+
+                                            <div class="form-group">
+                                                <label>Status:</label>
+                                            </div>
+                                            <div class="border border-dark p-2">
+                                                <div class="form-check-inline">
+                                                    <div class="custom-control custom-radio custom-control-inline">
+                                                        <input type="radio"
+                                                            class="custom-control-input form-check-input" id=""
+                                                            aria-describedby="inputGroupPrepend" name="status1"
+                                                            value="ACTIVO" required>
+                                                        <label class="custom-control-label form-check-label"
+                                                            for="html">ACTIVO</label>
+
+                                                    </div>
+                                                </div>
+                                                <div class="form-check-inline">
+                                                    <div class="custom-control custom-radio custom-control-inline">
+                                                        <input type="radio"
+                                                            class="custom-control-input form-check-input" id=""
+                                                            aria-describedby="inputGroupPrepend" name="status1"
+                                                            value="BAJA" required>
+                                                        <label class="custom-control-label form-check-label"
+                                                            for="html">BAJA</label>
+
+                                                    </div>
+                                                </div>
+                                                <div class="invalid-feedback  ">
+                                                    Falta marcar el status.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-12 col-xs-12">  
+                                        <div class="form-group">  
+                                            <div class="input-group mb-2">
+                                                <label class="input-group-text" for="inputGroupSelect01">Rol:</label>
+                                                <select class="form-select" id="" name="rol" required>
+                                                  <option selected disabled value="">seleccionar el rol del usuario</option>
+                                                  <option value="1">Usuario TIC</option>
+                                                  <option value="2">Usuario Auditor</option>  
+                                                  <option value="3">Usuarios Seguridad</option>                                                  
+                                                </select>
+                                                <div class="invalid-feedback">
+                                                    Selecciona el rol.
+                                                  </div>
+                                            </div>
+                                        </div>  
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-12 col-xs-12">  
+                                        <div class="form-group">  
+                                            <div class="input-group mb-2">
+                                                <label class="input-group-text" for="inputGroupSelect01">Nivel:</label>
+                                                <select class="form-select" id="" name="rol" required>
+                                                  <option selected disabled value="">seleccionar el rol del usuario</option>
+                                                  <option value="1">Nivel 1: Visualizar.</option>
+                                                  <option value="2">Nivel 2: Visualizar y Modificar.</option>  
+                                                  <option value="3">Nivel 3: Visualizar, Modificar, Bajas y Transferencias.</option>
+                                                  <option value="4">Nivel 4: Todas la opciones añadiendo repuracion y reestauracion de registros.</option>                                                  
+                                                </select>
+                                                <div class="invalid-feedback">
+                                                    Selecciona el nivel.
+                                                  </div>
+                                            </div>
+                                        </div>  
+                                    </div>
+
+
+                                    <hr>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12 col-xs-12 text-center">
+                                            <div class="float-right">
+                                                <button class="btn btn-danger rounded-0" type="reset">Limpiar</button>
+                                                <button class="btn btn-primary rounded-0"
+                                                    type="submit">Registrar</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <script src="js/scripts.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
+    <script src="assets/demo/chart-area-demo.js"></script>
+    <script src="assets/demo/chart-bar-demo.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js"
+        crossorigin="anonymous"></script>
+    <script src="js/datatables-simple-demo.js"></script>
+</body>
+
+</html>
